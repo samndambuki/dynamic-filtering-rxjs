@@ -1,0 +1,49 @@
+<form class="employee-form">
+  <form class="example-form">
+    <mat-form-field class="example-full-width">
+      <mat-label>Search Employee</mat-label>
+      <input
+        #searchInput
+        matInput
+        placeholder="Search Employees"
+        (input)="onSearch(searchInput.value)"
+      />
+    </mat-form-field>
+  </form>
+  <form>
+    <p>All departments</p>
+    <mat-form-field>
+      <mat-label>Select department</mat-label>
+      <mat-select #matSelect (selectionChange)="onDeptChange(matSelect.value)">
+        <mat-option value="all">All Departments</mat-option>
+        <mat-option value="tech">tech</mat-option>
+        <mat-option value="hr">hr</mat-option>
+        <mat-option value="sales">sales</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+  <div class="employee-list">
+    <div *ngIf="employees$ | async as employees">
+      <ng-container *ngIf="employees.length > 0; else noEmployees">
+        <mat-card>
+          <p style="margin: 20px">Employees</p>
+          <mat-list>
+            <mat-list-item *ngFor="let employee of employees">
+              <span matLine>Name : {{ employee.name }}</span>
+              <span matLine style="margin-left: 10px"
+                >Department : {{ employee.department }}</span
+              >
+            </mat-list-item>
+          </mat-list>
+        </mat-card>
+      </ng-container>
+    </div>
+  </div>
+  <ng-template #noEmployees>
+    <mat-card>
+      <mat-card-content>
+        <p>No employees found matching your criteria</p>
+      </mat-card-content>
+    </mat-card>
+  </ng-template>
+</form>
